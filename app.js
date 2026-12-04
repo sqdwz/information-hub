@@ -490,7 +490,14 @@ function renderAirspaceWeather(weather) {
   if (!card) return;
   if (time) time.textContent = weather?.source_time ? `来源时间 · ${weather.source_time}` : "来源时间未提供";
 
-  if (!weather || (!weather.affects_hainan && !["watch", "active"].includes(weather.status))) {
+  if (!weather || weather.stale === true) {
+    const headline = weather?.headline || "热带天气状态待核验";
+    const reason = weather?.stale_reason || "未取得有效的最新气象信息，不能判定当前是否有影响。";
+    card.innerHTML = `<article class="airspace-weather-card airspace-weather-card--watch"><div><span class="weather-level">待核验</span><h3>${escapeHtml(headline)}</h3></div><p>${escapeHtml(reason)}</p></article>`;
+    return;
+  }
+
+  if (!weather.affects_hainan && !["watch", "active"].includes(weather.status)) {
     card.innerHTML = '<article class="airspace-weather-card airspace-weather-card--quiet"><div><span class="weather-level">暂无影响</span><h3>当前未发现影响海南的热带天气系统</h3></div><p>持续跟踪热带扰动、潜在热带气旋、热带低压和已编号台风。</p></article>';
     return;
   }
