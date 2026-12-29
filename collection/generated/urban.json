@@ -5,5 +5,26 @@
   "stored": 2,
   "skipped": 0,
   "expired": 0,
-  "pending": []
+  "pending": [
+    {
+      "id": "hn-haikou-qiongshan-17-20261229-works-award",
+      "title": "海口市琼山区2026年老旧小区改造项目（规划局宿舍等十七个小区）施工中标结果公告",
+      "published": "2026-12-29",
+      "kind": "procurement",
+      "scope": "hainan",
+      "event": "",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "url": "https://ggzy.haikou.gov.cn/gonggao/97243",
+          "publisher": "海口市公共资源交易中心",
+          "evidence": "official",
+          "summary": "项目X4600002901007118001公布最终中标结果，中标人为湖北辉腾建工有限公司，中标金额17976812.46元。与12月25日候选人公示分作不同事件，沿用同一项目链。"
+        }
+      ],
+      "channels": [
+        "urban"
+      ]
+    }
+  ]
 }

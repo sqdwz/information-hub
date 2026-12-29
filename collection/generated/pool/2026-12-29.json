@@ -747,5 +747,68 @@
     "channels": [
       "airspace"
     ]
+  },
+  {
+    "id": "hn-haikou-qiongshan-17-20261229-works-award",
+    "title": "海口市琼山区2026年老旧小区改造项目（规划局宿舍等十七个小区）施工中标结果公告",
+    "published": "2026-12-29",
+    "kind": "procurement",
+    "scope": "hainan",
+    "event": "",
+    "first_seen": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://ggzy.haikou.gov.cn/gonggao/97243",
+        "publisher": "海口市公共资源交易中心",
+        "evidence": "official",
+        "summary": "项目X4600002901007118001公布最终中标结果，中标人为湖北辉腾建工有限公司，中标金额17976812.46元。与12月25日候选人公示分作不同事件，沿用同一项目链。"
+      }
+    ],
+    "outcomes": {},
+    "channels": [
+      "urban"
+    ]
+  },
+  {
+    "id": "llada-live-report-20261229",
+    "title": "LLaDA3.0-Live官方仓库补充全双工语音模型技术报告",
+    "published": "2026-12-29",
+    "kind": "industry",
+    "scope": "national",
+    "event": "",
+    "first_seen": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+        "publisher": "inclusionAI",
+        "evidence": "official",
+        "summary": "官方仓库12月29日15:58北京时间提交技术报告链接与引用信息。模型支持中英双语全双工对话、打断和异步任务委派。模型初始发布为12月28日，本条记录今日技术报告更新；性能为团队自报，未独立实测。"
+      }
+    ],
+    "outcomes": {},
+    "channels": [
+      "brief"
+    ]
+  },
+  {
+    "id": "hn-marine-20261229-1900",
+    "title": "海南省气象台12月29日19时海洋天气预报",
+    "published": "2026-12-29",
+    "kind": "weather",
+    "scope": "hainan",
+    "event": "",
+    "first_seen": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://hainan.weather.com.cn/hnnew/weather-ocean.shtml",
+        "publisher": "海南省气象台",
+        "evidence": "official",
+        "summary": "晚间海域预报已更新，琼州海峡及海南岛周边部分海域首时段阵风6级，后续部分海域阵风7级。逐海域和时段以原文为准，天气信息不等同空域管制。"
+      }
+    ],
+    "outcomes": {},
+    "channels": [
+      "airspace"
+    ]
   }
 ]
