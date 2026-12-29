@@ -707,7 +707,14 @@
         "summary": "省人大常委会第116号公告，公告落款2026年10月10日，网站发布于10月11日。条例定于2027年1月1日施行。与发布会上解读的配套措施分开核实。"
       }
     ],
-    "outcomes": {},
+    "outcomes": {
+      "policy": {
+        "day": "2026-12-29",
+        "status": "stored",
+        "sha": "7d3bb85538c960a04a93abe8cec92c36555de0e0",
+        "path": "data/records/hainan-ftp-urban-renewal-2026.json"
+      }
+    },
     "channels": [
       "policy",
       "brief"
@@ -729,7 +736,14 @@
         "summary": "海南省气象局于当日08:50解除寒冷四级预警。仅用于更新天气背景，不代表空域限制解除或热带系统无影响。"
       }
     ],
-    "outcomes": {},
+    "outcomes": {
+      "airspace": {
+        "day": "2026-12-29",
+        "status": "stored",
+        "sha": "120949f978f12005db79093838f2626c49930f1a",
+        "path": "data/history/2026-12-29.json"
+      }
+    },
     "channels": [
       "airspace"
     ]

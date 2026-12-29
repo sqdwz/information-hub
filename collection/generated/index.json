@@ -1,8 +1,9 @@
 {
-  "batches": 2,
+  "batches": 3,
   "recent": [
     "2026-12-29/0000.json",
-    "2026-12-29/1517.json"
+    "2026-12-29/1517.json",
+    "2026-12-29/1521.json"
   ],
   "events": 26,
   "multi_channel": 16,
@@ -20,14 +21,14 @@
       "expired": 15
     },
     "airspace": {
-      "pending": 1,
-      "stored": 5,
+      "pending": 0,
+      "stored": 6,
       "skipped": 0,
       "expired": 0
     },
     "policy": {
-      "pending": 2,
-      "stored": 14,
+      "pending": 1,
+      "stored": 15,
       "skipped": 0,
       "expired": 0
     }
