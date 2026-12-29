@@ -12,6 +12,9 @@ const POLICY_RECORD_MAX_AGE_MS = 15 * 60 * 1000;
 const AIRSPACE_DATA_KEY = "airspace:latest";
 const URBAN_RENEWAL_DATA_KEY = "urban-renewal:latest";
 const URBAN_RENEWAL_INDEX_KEY = "urban-renewal:index";
+const URBAN_HISTORY_INDEX = "data/history/index.json";
+const URBAN_HISTORY_INDEX_MAX_AGE_MS = 15 * 60 * 1000;
+const URBAN_HISTORY_FILE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const BRIEF_ENTRIES = {
   latest: {
     key: "industry-brief:latest",
@@ -567,20 +570,39 @@ function urbanHistoryKey(path) {
   return `urban-renewal:history:${path}`;
 }
 
-async function syncUrbanHistoryData(env, path) {
-  const body = await fetchJsonFromGitHub(`${GITHUB_URBAN_RENEWAL_BASE_URL}/${path}`);
-  const key = urbanHistoryKey(path);
-  const current = await env.INDUSTRY_BRIEF_DATA.getWithMetadata(key);
-  const syncedAt = new Date().toISOString();
+function isFreshUrbanHistory(path, stored) {
+  if (!stored.value) return false;
+  const checkedAt = Date.parse(stored.metadata?.checkedAt || stored.metadata?.syncedAt || "");
+  const maxAge = path === URBAN_HISTORY_INDEX ? URBAN_HISTORY_INDEX_MAX_AGE_MS : URBAN_HISTORY_FILE_MAX_AGE_MS;
+  const age = Date.now() - checkedAt;
+  return age >= 0 && age < maxAge;
+}
 
-  if (current.value !== body) {
-    await env.INDUSTRY_BRIEF_DATA.put(key, body, {
-      metadata: { source: "sqdwz/urban-renewal", path, syncedAt }
-    });
-    return { body, syncedAt, updated: true };
+function validateUrbanHistoryIndex(body) {
+  const { datasets, summary } = JSON.parse(body);
+  if (!Array.isArray(datasets) || !datasets.length ||
+      datasets.some(item => !isValidUrbanHistoryPath(item?.path) || item.path === URBAN_HISTORY_INDEX ||
+        !Number.isSafeInteger(item.total_records) || item.total_records < 0) ||
+      new Set(datasets.map(item => item.path)).size !== datasets.length ||
+      datasets.reduce((total, item) => total + item.total_records, 0) !== summary?.total_records) {
+    throw new Error("Invalid urban history index");
   }
+}
 
-  return { body, syncedAt: current.metadata?.syncedAt || syncedAt, updated: false };
+async function syncUrbanHistoryData(env, path, stored) {
+  const body = await fetchJsonFromGitHub(`${GITHUB_URBAN_RENEWAL_BASE_URL}/${path}`);
+  if (path === URBAN_HISTORY_INDEX) validateUrbanHistoryIndex(body);
+  const key = urbanHistoryKey(path);
+  const current = stored ?? await env.INDUSTRY_BRIEF_DATA.getWithMetadata(key);
+  const updated = current.value !== body;
+  const checkedAt = new Date().toISOString();
+  const syncedAt = updated ? checkedAt : current.metadata?.syncedAt || checkedAt;
+  if (updated || !isFreshUrbanHistory(path, current)) {
+    await env.INDUSTRY_BRIEF_DATA.put(key, body, {
+      metadata: { source: "sqdwz/urban-renewal", path, syncedAt, checkedAt }
+    });
+  }
+  return { body, syncedAt, updated };
 }
 
 async function serveUrbanRenewalData(request, env) {
@@ -629,11 +651,11 @@ async function serveUrbanRenewalIndexData(request, env) {
   }
 }
 
-async function serveUrbanHistoryData(request, env, path) {
+async function serveUrbanHistoryData(env, path) {
   if (!isValidUrbanHistoryPath(path)) return new Response("Invalid history path", { status: 400 });
   const key = urbanHistoryKey(path);
   const stored = await env.INDUSTRY_BRIEF_DATA.getWithMetadata(key);
-  if (stored.value) {
+  if (isFreshUrbanHistory(path, stored)) {
     return jsonResponse(stored.value, {
       storage: "cloudflare-kv",
       syncedAt: stored.metadata?.syncedAt,
@@ -642,15 +664,22 @@ async function serveUrbanHistoryData(request, env, path) {
   }
 
   try {
-    const synced = await syncUrbanHistoryData(env, path);
+    const synced = await syncUrbanHistoryData(env, path, stored);
     return jsonResponse(synced.body, {
       storage: "cloudflare-kv",
       syncedAt: synced.syncedAt,
       dataset: "urban-renewal:history"
     });
   } catch (error) {
-    console.error("Urban renewal history KV is empty and GitHub sync failed", { path, error: String(error) });
-    return env.ASSETS.fetch(request);
+    console.error("Urban renewal history refresh failed", { path, error: String(error) });
+    if (stored.value) {
+      return jsonResponse(stored.value, {
+        storage: "cloudflare-kv-stale",
+        syncedAt: stored.metadata?.syncedAt,
+        dataset: "urban-renewal:history"
+      });
+    }
+    return Response.json({ error: "Urban history unavailable" }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }
 }
 
@@ -776,7 +805,7 @@ export default {
       return serveUrbanRenewalIndexData(request, env);
     }
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/data/urban-renewal/history") {
-      return serveUrbanHistoryData(request, env, url.searchParams.get("path"));
+      return serveUrbanHistoryData(env, url.searchParams.get("path"));
     }
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/data/policy/index.json") {
       return servePolicyData(request, env, POLICY_ENTRIES.index, "index");
@@ -793,30 +822,38 @@ export default {
     return env.ASSETS.fetch(request);
   },
 
-  async scheduled(controller, env, ctx) {
-    const jobs = await Promise.allSettled([syncAirspaceData(env), syncIndustryBriefData(env), syncUrbanRenewalData(env), syncUrbanRenewalIndexData(env), syncPolicyData(env), (async () => {
-      const body = normalizeShowcaseIndex(await fetchJsonFromGitHub(GITHUB_SHOWCASE_INDEX_URL));
-      const syncedAt = new Date().toISOString();
-      const current = await env.INDUSTRY_BRIEF_DATA.get(SHOWCASE_KEY);
-      if (current !== body) await env.INDUSTRY_BRIEF_DATA.put(SHOWCASE_KEY, body, { metadata: { source: "sqdwz/demos-share", syncedAt } });
-      return { syncedAt, updated: current !== body };
-    })()]);
-    const failures = jobs.filter((job) => job.status === "rejected");
+  async scheduled(controller, env) {
+    const jobs = {
+      airspace: syncAirspaceData(env),
+      industryBrief: syncIndustryBriefData(env),
+      urbanRenewal: syncUrbanRenewalData(env),
+      urbanRenewalIndex: syncUrbanRenewalIndexData(env),
+      urbanHistoryIndex: syncUrbanHistoryData(env, URBAN_HISTORY_INDEX),
+      policyLibrary: syncPolicyData(env),
+      showcase: (async () => {
+        const body = normalizeShowcaseIndex(await fetchJsonFromGitHub(GITHUB_SHOWCASE_INDEX_URL));
+        const syncedAt = new Date().toISOString();
+        const current = await env.INDUSTRY_BRIEF_DATA.get(SHOWCASE_KEY);
+        if (current !== body) await env.INDUSTRY_BRIEF_DATA.put(SHOWCASE_KEY, body, { metadata: { source: "sqdwz/demos-share", syncedAt } });
+        return { updated: current !== body };
+      })()
+    };
+    const names = Object.keys(jobs);
+    const results = await Promise.allSettled(Object.values(jobs));
+    const failures = [];
+    const updated = [];
+    results.forEach((result, i) => {
+      if (result.status === "rejected") {
+        failures.push({ dataset: names[i], error: String(result.reason) });
+      } else if (result.value.updated ?? Object.values(result.value).some(entry => entry.updated)) {
+        updated.push(names[i]);
+      }
+    });
     if (failures.length) {
       controller.noRetry();
-      console.error("Scheduled data sync failed", {
-        cron: controller.cron,
-        failures: failures.map((job) => String(job.reason))
-      });
+      console.error("Scheduled data sync failed", { cron: controller.cron, updated, failures });
       return;
     }
-    console.log("Scheduled data sync completed", {
-      cron: controller.cron,
-      airspace: jobs[0].value,
-      industryBrief: jobs[1].value,
-      urbanRenewal: jobs[2].value,
-      urbanRenewalIndex: jobs[3].value,
-      policyLibrary: jobs[4].value
-    });
+    console.log("Scheduled data sync completed", { cron: controller.cron, updated });
   }
 };

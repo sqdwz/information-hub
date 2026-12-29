@@ -1,4 +1,5 @@
 import { initializeLibrary, isLibraryPage } from "./assets/js/library.js?v=20261124-hd";
+import { mergeUrbanHistory, urbanReportStatus, urbanSourceState } from "./assets/js/urban-report.js";
 
 const DATA_ENDPOINTS = {
   airspace: "/data/airspace.json",
@@ -41,6 +42,7 @@ let urbanHistoryShown = 0;
 let urbanCurrentFilter = null;
 let urbanHistoryYear = "";
 let urbanHistorySummary = {};
+let urbanHistoryLoading = false;
 let policyData;
 let policyCategories;
 let policyItems = [];
@@ -419,6 +421,7 @@ function route() {
   history.scrollRestoration = traceRoute || page.startsWith("land-") ? "manual" : "auto";
   document.querySelectorAll("[data-page]").forEach(node => node.classList.toggle("is-active", node.dataset.page === page));
   homeUniverse?.sync(page);
+  if (page === "urban" && !urbanHistoryLoading && !urbanHistoryRecords.length) initUrbanHistory();
   if (previousRoute === "policy" && page === "policy-detail") policyListPosition = leavingScrollY;
   const returningToResults = previousRoute === "policy-detail" && page === "policy" && !traceRoute;
   const activeRoute = isLibraryPage(page) ? "library" : page;
@@ -630,7 +633,7 @@ function renderUrbanSources(checks = []) {
     ? checks.map((check) => {
       const source = window.urbanSourceCatalog?.sources?.[check.source_id];
       const label = check.source || source?.name || check.source_id || "公开信息源";
-      const state = check.coverage_status === "source_error" ? "本轮读取异常，待复核" : (check.coverage_status === "searched_no_new_core" ? "已巡检，未发现新增核心记录" : "已核查");
+      const state = urbanSourceState(check.coverage_status);
       return `<li>${source?.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(label)} ↗</a>` : escapeHtml(label)} · ${state}</li>`;
     }).join("")
     : "<li>本次来源信息暂未提供。</li>";
@@ -665,8 +668,12 @@ function renderUrbanCurrentItems() {
   const note = $("#urban-active-note");
   const label = urbanCurrentFilter ? urbanCurrentFilterLabels[urbanCurrentFilter] : "正在招标";
   title.textContent = label;
-  note.textContent = visible.length ? `共 ${visible.length} 条` : `暂无${label}项目`;
-  $("#urban-active-list").innerHTML = visible.length ? visible.map(urbanCard).join("") : `<div class="empty-card">当前没有${label}项目。</div>`;
+  const status = urbanReportStatus(urbanData);
+  const unknown = urbanCurrentFilter === "new" ? status.newUnknown :
+    urbanCurrentFilter !== "expanded" && (status.activeUnknown || status.stale);
+  note.textContent = visible.length ? `本期列出 ${visible.length} 条` : unknown ? "数量待核验" : `暂无${label}项目`;
+  const empty = unknown ? "本期未提供已核定的项目清单，请查看官方公告。" : `本期没有${label}项目。`;
+  $("#urban-active-list").innerHTML = visible.length ? visible.map(urbanCard).join("") : `<div class="empty-card">${empty}</div>`;
 }
 
 function applyUrbanCurrentFilter(nextFilter) {
@@ -677,7 +684,8 @@ function applyUrbanCurrentFilter(nextFilter) {
     button.setAttribute("aria-pressed", String(selected));
   });
   const status = $("#urban-filter-status");
-  if (status) status.textContent = urbanCurrentFilter ? `正在显示“${urbanCurrentFilterLabels[urbanCurrentFilter]}”相关项目；再次点击即可取消。` : "点击按钮筛选，再次点击即可取消。";
+  const warning = urbanReportStatus(urbanData).note;
+  if (status) status.textContent = warning || (urbanCurrentFilter ? `正在显示“${urbanCurrentFilterLabels[urbanCurrentFilter]}”相关项目；再次点击即可取消。` : "点击按钮筛选，再次点击即可取消。");
   renderUrbanCurrentItems();
 }
 
@@ -729,15 +737,24 @@ function renderUrban(data) {
   const newToday = urbanCurrentItems(data, "new");
   const deadlines = urbanCurrentItems(data, "deadline");
   urbanData = data;
-  $("#urban-title-date").textContent = urbanDateOnly(data.generated_at || data.date) || "暂无日期";
+  const status = urbanReportStatus(data);
+  $("#urban-title-date").textContent = status.date || "暂无日期";
   renderUrbanSummary(summary.note);
-  $("#urban-current-count").textContent = active.length;
-  $("#urban-stats").innerHTML = [["new", "今日新增", summary.new_today ?? newToday.length], ["tender", "正在招标", active.length], ["deadline", "7天内截止", deadlines.length], ["expanded", "扩展候选", expanded.length]].map(([key, label, value]) => `<button class="filter-panel__button" type="button" data-urban-filter="${key}" aria-pressed="false">${label} ${escapeHtml(value)} 条</button>`).join("");
+  const count = value => value === null ? "待核验" : `${value} 条`;
+  const added = status.newUnknown ? null : summary.new_today ?? newToday.length;
+  const tender = status.activeUnknown || status.stale ? null : summary.active_core ?? active.length;
+  urbanCurrentFilterLabels.new = status.addedLabel;
+  $("#urban-current-count").textContent = tender ?? "—";
+  const stats = [
+    ["new", status.addedLabel, added], ["tender", "正在招标", tender],
+    ["deadline", "7天内截止", tender === null ? null : deadlines.length], ["expanded", "扩展候选", expanded.length]
+  ];
+  $("#urban-stats").innerHTML = stats.map(([key, label, value]) => `<button class="filter-panel__button" type="button" data-urban-filter="${key}" aria-pressed="false">${label} ${escapeHtml(count(value))}</button>`).join("");
   document.querySelectorAll("[data-urban-filter]").forEach((button) => button.addEventListener("click", () => applyUrbanCurrentFilter(button.dataset.urbanFilter)));
   urbanCurrentFilter = null;
   applyUrbanCurrentFilter(null);
   renderUrbanSources(data.source_checks || data.source_audit);
-  $("#home-urban-metric").textContent = `今日新增 ${summary.new_today || 0} 条 · 当前有效 ${summary.active_core ?? active.length} 条`;
+  $("#home-urban-metric").textContent = status.stale ? `最近一期 ${status.date || "日期不明"} · 待更新` : `${status.addedLabel} ${count(added)} · 当前有效 ${count(tender)}`;
   registerFooterUpdate("urban", { title: "城市更新招投标巡检", date: data.generated_at || data.date, href: "#urban" });
   if (urbanHistoryRecords.length) refreshUrbanHistory();
 }
@@ -767,19 +784,11 @@ function urbanHistoryFieldValue(item, field) {
 }
 
 function urbanArchiveRecords() {
-  const recordKeys = new Map();
-  const records = [];
   const extraRecords = [
     ...(Array.isArray(urbanData?.recent_events) ? urbanData.recent_events : []),
     ...(Array.isArray(urbanData?.expanded_candidates) ? urbanData.expanded_candidates : (urbanData?.expanded_candidates ? [urbanData.expanded_candidates] : []))
   ];
-  [...extraRecords, ...urbanHistoryRecords].forEach((item) => {
-    const keys = [item.id, item.source_url, `${item.title || ""}-${item.publish_date || ""}`].filter(Boolean).map((key) => String(key));
-    if (keys.some((key) => recordKeys.has(key))) return;
-    records.push(item);
-    keys.forEach((key) => recordKeys.set(key, item));
-  });
-  return records.sort((a, b) => String(b.publish_date || "").localeCompare(String(a.publish_date || "")));
+  return mergeUrbanHistory(urbanHistoryRecords, extraRecords);
 }
 
 function populateUrbanHistoryFilterOptions(records = urbanArchiveRecords()) {
@@ -836,7 +845,7 @@ function refreshUrbanHistory() {
   const records = urbanArchiveRecords();
   const summary = urbanHistorySummary;
   $("#urban-history-count").textContent = records.length;
-  $("#urban-history-note").textContent = `近三年 · ${records.length} 条`;
+  $("#urban-history-note").textContent = `历史索引 ${summary.total_records ?? urbanHistoryRecords.length} 条 · 合并候选并去重后 ${records.length} 条`;
   $("#urban-history-message").textContent = historyIndexNote || `已接入 ${records.length} 条可查询历史招标信息。`;
   $("#urban-history-stats").innerHTML = [["历史项目", records.length, "条"], ["已核验", summary.verified_or_official_index || summary.verified_or_authoritative || 0, "条"], ["待回溯", summary.secondary_pending_backfill || 0, "条"], ["覆盖市县", summary.jurisdictions_with_confirmed_or_candidate_core || 0, "个"]].map(([label, value, unit]) => `<span>${escapeHtml(label)} <b>${escapeHtml(value)}</b> ${unit}</span>`).join("");
   populateUrbanHistoryFilterOptions(records);
@@ -848,12 +857,7 @@ let historyIndexNote = "";
 
 function renderUrbanHistory(historyIndex, documents) {
   const summary = historyIndex.summary || {};
-  const uniqueRecords = new Map();
-  documents.flatMap(recordsFromHistoryDocument).forEach((item) => {
-    const key = item.id || `${item.title || ""}-${item.publish_date || ""}`;
-    if (!uniqueRecords.has(key)) uniqueRecords.set(key, item);
-  });
-  urbanHistoryRecords = [...uniqueRecords.values()].sort((a, b) => String(b.publish_date || "").localeCompare(String(a.publish_date || "")));
+  urbanHistoryRecords = documents.flatMap(recordsFromHistoryDocument);
   urbanHistorySummary = summary;
   historyIndexNote = historyIndex.note || "";
   refreshUrbanHistory();
@@ -878,17 +882,27 @@ async function fetchUrbanHistoryDocument(path) {
 }
 
 async function initUrbanHistory() {
+  urbanHistoryLoading = true;
+  $("#urban-history-count").textContent = "…";
   try {
     const response = await fetch(`${DATA_ENDPOINTS.urbanIndex}?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Cloudflare HTTP ${response.status}`);
     const index = await response.json();
     const historyIndex = await fetchUrbanHistoryDocument(index.history?.index_path || "data/history/index.json");
-    const documents = await Promise.all((historyIndex.datasets || []).map((dataset) => fetchUrbanHistoryDocument(dataset.path)));
+    const results = await Promise.allSettled((historyIndex.datasets || []).map(dataset => fetchUrbanHistoryDocument(dataset.path)));
+    const documents = results.filter(result => result.status === "fulfilled").map(result => result.value);
+    if (!documents.length) throw new Error("No history files available");
+    if (documents.length < results.length) {
+      historyIndex.note = `仅加载 ${documents.length}/${results.length} 份历史文件，当前列表不完整，请稍后刷新。`;
+    }
     renderUrbanHistory(historyIndex, documents);
   } catch (error) {
     console.error("Failed to load urban renewal history", error);
+    $("#urban-history-count").textContent = "—";
     $("#urban-history-note").textContent = "历史数据暂时无法读取";
     $("#urban-history-message").textContent = "无法读取历史招标信息索引，请稍后重试。";
+  } finally {
+    urbanHistoryLoading = false;
   }
 }
 
@@ -1160,7 +1174,6 @@ route();
 initData();
 placeUrbanViewFilter();
 initUrbanData();
-initUrbanHistory();
 initPolicyData();
 $("#urban-history-more")?.addEventListener("click", renderNextUrbanHistory);
 document.querySelectorAll("[data-urban-view-button]").forEach((button) => button.addEventListener("click", () => setUrbanView(button.dataset.urbanViewButton)));

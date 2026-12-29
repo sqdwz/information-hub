@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/worker.js";
+
+const index = "data/history/index.json";
+const shard = "data/history/projects-2026.json";
+const key = path => `urban-renewal:history:${path}`;
+const report = total => JSON.stringify({
+  summary: { total_records: total },
+  datasets: [{ path: shard, total_records: total }]
+});
+const oldDate = "2026-08-27T08:08:09.795Z";
+
+function fixture(t, upstream) {
+  const cache = new Map();
+  const kv = {
+    async get(k) { return cache.get(k)?.value ?? null; },
+    async getWithMetadata(k) { return cache.get(k) ?? { value: null, metadata: null }; },
+    async put(k, value, { metadata }) { cache.set(k, { value, metadata }); }
+  };
+  const env = { INDUSTRY_BRIEF_DATA: kv, AIRSPACE_DATA: kv };
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    calls.push(url);
+    return new Response(url.includes("/data/history/") ? upstream : "{}");
+  });
+  t.mock.method(console, "log", () => {});
+  t.mock.method(console, "error", () => {});
+  return {
+    cache, calls,
+    seed(path, value, syncedAt = oldDate) {
+      cache.set(key(path), { value, metadata: { syncedAt, path } });
+    },
+    read(path) {
+      return worker.fetch(new Request("https://example.org/data/urban-renewal/history?path=" + encodeURIComponent(path)), env);
+    },
+    tick() { return worker.scheduled({ cron: "*/15 * * * *", noRetry() {} }, env, {}); }
+  };
+}
+
+test("cron refreshes the history manifest under the same key used by the site", async t => {
+  const f = fixture(t, report(213));
+  f.seed(index, report(86));
+  await f.tick();
+  const refreshed = f.cache.get(key(index));
+  assert.equal(refreshed.value, report(213));
+  assert.equal(refreshed.metadata.path, index);
+  assert.notEqual(refreshed.metadata.syncedAt, oldDate);
+  assert.equal(await (await f.read(index)).text(), report(213));
+  await f.tick();
+  assert.equal(f.cache.get(key(index)), refreshed, "an unchanged manifest should not be rewritten by cron");
+  assert.equal(f.calls.filter(url => url.includes("/data/history/")).length, 2);
+});
+
+test("an old manifest is repaired on read even before the next cron", async t => {
+  const f = fixture(t, report(213));
+  f.seed(index, report(86));
+  const response = await f.read(index);
+  assert.equal(await response.text(), report(213));
+  assert.equal(f.cache.get(key(index)).value, report(213));
+});
+
+test("an invalid manifest cannot overwrite the last good copy", async t => {
+  const f = fixture(t, '{"datasets":[{"path":"../bad.json"}]}');
+  f.seed(index, report(86));
+  await f.tick();
+  const response = await f.read(index);
+  assert.equal(response.headers.get("X-Data-Storage"), "cloudflare-kv-stale");
+  assert.equal(response.headers.get("X-Data-Synced-At"), oldDate);
+  assert.equal(await response.text(), report(86));
+  assert.equal(f.cache.get(key(index)).value, report(86));
+});
+
+test("unchanged history files are rechecked once and keep their original sync date", async t => {
+  const body = '{"records":[]}';
+  const f = fixture(t, body);
+  f.seed(shard, body);
+  for (let i = 0; i < 2; i++) {
+    const response = await f.read(shard);
+    assert.equal(response.headers.get("X-Data-Synced-At"), oldDate);
+    assert.equal(await response.text(), body);
+  }
+  assert.equal(f.calls.length, 1);
+  assert.equal((await f.read("../index.json")).status, 400);
+  assert.equal(f.calls.length, 1);
+});
+
+test("invalid upstream JSON on a cold cache gives a JSON error, never the SPA", async t => {
+  const f = fixture(t, "<html>unavailable</html>");
+  const response = await f.read(index);
+  assert.equal(response.status, 502);
+  assert.ok((await response.json()).error);
+  assert.equal(f.cache.size, 0);
+});

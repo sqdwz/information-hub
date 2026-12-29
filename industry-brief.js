@@ -41,9 +41,10 @@ function renderIndustryBrief(data) {
   const weeklyCount = data.type === "weekly" ? itemCount : 0;
   const filterLabels = [...new Set(data.items.map((item) => filterLabel(item.category)))];
   const sections = (data.sections || []).map((item) => {
-    const summary = String(item.summary || "").trim() || `本期已收录 ${itemCount} 条${reportType}，下滑即可查看完整动态。`;
+    const summary = String(item.summary || item.note || "").trim() || (Array.isArray(item.item_ids)
+      ? `本期收录 ${item.item_ids.length} 条动态。` : `本期已收录 ${itemCount} 条${reportType}，下滑即可查看完整动态。`);
     return `<article class="brief-section-card">
-      <h3>${escapeHtml(item.name)}</h3>
+      <h3>${escapeHtml(item.name || item.category)}</h3>
       <p>${escapeHtml(summary)}</p>
     </article>`;
   }).join("");
@@ -61,7 +62,7 @@ function renderIndustryBrief(data) {
     <div class="page-head panel" id="brief-overview">
       <div><p class="eyebrow">行业简报</p><h2 id="ai-title">${escapeHtml(data.title || `${reportType}｜${data.date || ""}`)}</h2>${briefHighlights(data.summary)}<p class="brief-collection">本期已收录：<strong>${dailyCount} 条日报</strong><span>·</span><strong>${weeklyCount} 条周报</strong></p></div>
     </div>
-    <p class="brief-coverage">${escapeHtml(data.coverage_note || "")}</p>
+    <p class="brief-coverage">${escapeHtml(data.coverage_note || data.quality_note || "")}</p>
     <div class="brief-filter filter-panel" id="brief-filters" aria-label="按标签筛选本期动态">
       <span class="brief-filter__label filter-panel__label">标签筛选</span>
       <div class="brief-filter__tags filter-panel__controls">${filterLabels.map((label) => `<button class="filter-panel__button" type="button" data-brief-filter="${escapeHtml(label)}" aria-pressed="false">${escapeHtml(label)}</button>`).join("")}</div>
