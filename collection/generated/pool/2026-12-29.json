@@ -81,7 +81,7 @@
       "policy": {
         "day": "2026-12-29",
         "status": "retry",
-        "note": "已核实发布会报道。继续查两部门《关于进一步支持城市更新行动的若干措施》官方原文，勿与省人大条例混同。"
+        "note": "再次检索并访问主管部门公开来源，仍未取得《关于进一步支持城市更新行动的若干措施》正式原文，不以媒体解读代替原文入库。"
       }
     },
     "channels": [
@@ -421,7 +421,7 @@
       "policy": {
         "day": "2026-12-29",
         "status": "stored",
-        "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+        "sha": "18f0e699456fc54ffd1f641fe3f499817930a172",
         "path": "data/records/hainan-new-urbanization-2017.json"
       }
     },
@@ -764,7 +764,14 @@
         "summary": "项目X4600002901007118001公布最终中标结果，中标人为湖北辉腾建工有限公司，中标金额17976812.46元。与12月25日候选人公示分作不同事件，沿用同一项目链。"
       }
     ],
-    "outcomes": {},
+    "outcomes": {
+      "urban": {
+        "day": "2026-12-29",
+        "status": "stored",
+        "sha": "7afe7b5b3d0edbd7c2293c4d39d17ce02958e63a",
+        "path": "data/daily/2026-12-29.json"
+      }
+    },
     "channels": [
       "urban"
     ]
@@ -785,7 +792,14 @@
         "summary": "官方仓库12月29日15:58北京时间提交技术报告链接与引用信息。模型支持中英双语全双工对话、打断和异步任务委派。模型初始发布为12月28日，本条记录今日技术报告更新；性能为团队自报，未独立实测。"
       }
     ],
-    "outcomes": {},
+    "outcomes": {
+      "brief": {
+        "day": "2026-12-29",
+        "status": "stored",
+        "sha": "f7dc8885f25df9c96cba14d8922713425d2d7444",
+        "path": "data/daily/2026-12-29.json"
+      }
+    },
     "channels": [
       "brief"
     ]
@@ -806,7 +820,14 @@
         "summary": "晚间海域预报已更新，琼州海峡及海南岛周边部分海域首时段阵风6级，后续部分海域阵风7级。逐海域和时段以原文为准，天气信息不等同空域管制。"
       }
     ],
-    "outcomes": {},
+    "outcomes": {
+      "airspace": {
+        "day": "2026-12-29",
+        "status": "stored",
+        "sha": "cbe64fd7753723e5d1cc75565ed177266f3d19c7",
+        "path": "data/history/2026-12-29.json"
+      }
+    },
     "channels": [
       "airspace"
     ]

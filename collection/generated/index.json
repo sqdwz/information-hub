@@ -10,20 +10,20 @@
   "multi_channel": 16,
   "totals": {
     "urban": {
-      "pending": 1,
-      "stored": 2,
+      "pending": 0,
+      "stored": 3,
       "skipped": 0,
       "expired": 0
     },
     "brief": {
-      "pending": 1,
-      "stored": 3,
+      "pending": 0,
+      "stored": 4,
       "skipped": 0,
       "expired": 15
     },
     "airspace": {
-      "pending": 1,
-      "stored": 6,
+      "pending": 0,
+      "stored": 7,
       "skipped": 0,
       "expired": 0
     },

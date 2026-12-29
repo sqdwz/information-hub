@@ -2,29 +2,8 @@
   "channel": "brief",
   "repository": "sqdwz/industry-brief",
   "as_of": "2026-12-29",
-  "stored": 3,
+  "stored": 4,
   "skipped": 0,
   "expired": 15,
-  "pending": [
-    {
-      "id": "llada-live-report-20261229",
-      "title": "LLaDA3.0-Live官方仓库补充全双工语音模型技术报告",
-      "published": "2026-12-29",
-      "kind": "industry",
-      "scope": "national",
-      "event": "",
-      "first_seen": "2026-12-29",
-      "sources": [
-        {
-          "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
-          "publisher": "inclusionAI",
-          "evidence": "official",
-          "summary": "官方仓库12月29日15:58北京时间提交技术报告链接与引用信息。模型支持中英双语全双工对话、打断和异步任务委派。模型初始发布为12月28日，本条记录今日技术报告更新；性能为团队自报，未独立实测。"
-        }
-      ],
-      "channels": [
-        "brief"
-      ]
-    }
-  ]
+  "pending": []
 }

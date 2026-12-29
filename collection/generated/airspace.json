@@ -2,29 +2,8 @@
   "channel": "airspace",
   "repository": "sqdwz/hainan-airspace",
   "as_of": "2026-12-29",
-  "stored": 6,
+  "stored": 7,
   "skipped": 0,
   "expired": 0,
-  "pending": [
-    {
-      "id": "hn-marine-20261229-1900",
-      "title": "海南省气象台12月29日19时海洋天气预报",
-      "published": "2026-12-29",
-      "kind": "weather",
-      "scope": "hainan",
-      "event": "",
-      "first_seen": "2026-12-29",
-      "sources": [
-        {
-          "url": "https://hainan.weather.com.cn/hnnew/weather-ocean.shtml",
-          "publisher": "海南省气象台",
-          "evidence": "official",
-          "summary": "晚间海域预报已更新，琼州海峡及海南岛周边部分海域首时段阵风6级，后续部分海域阵风7级。逐海域和时段以原文为准，天气信息不等同空域管制。"
-        }
-      ],
-      "channels": [
-        "airspace"
-      ]
-    }
-  ]
+  "pending": []
 }
