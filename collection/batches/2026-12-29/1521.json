@@ -1,0 +1,20 @@
+{
+  "items": [],
+  "results": [
+    {
+      "id": "hainan-ftp-urban-renewal-2026",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "7d3bb85538c960a04a93abe8cec92c36555de0e0",
+      "path": "data/records/hainan-ftp-urban-renewal-2026.json"
+    },
+    {
+      "id": "hi-cold-lifted-20261229",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "120949f978f12005db79093838f2626c49930f1a",
+      "path": "data/history/2026-12-29.json"
+    }
+  ],
+  "coverage": "上线试采回执。政策条例已公布，尚未施行。空域日报为部分巡检，气象信息仅更新已核实的内容。"
+}
