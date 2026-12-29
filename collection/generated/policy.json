@@ -25,6 +25,28 @@
       "channels": [
         "policy",
         "brief"
+      ],
+      "retry": "已核实发布会报道。继续查两部门《关于进一步支持城市更新行动的若干措施》官方原文，勿与省人大条例混同。"
+    },
+    {
+      "id": "hainan-ftp-urban-renewal-2026",
+      "title": "海南自由贸易港城市更新条例",
+      "published": "2026-10-11",
+      "kind": "policy",
+      "scope": "hainan",
+      "event": "",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "url": "https://hainanpc.gov.cn/hainanpc/13/detail/6acba5db41b80.html",
+          "publisher": "海南省人民代表大会常务委员会",
+          "evidence": "official",
+          "summary": "省人大常委会第116号公告，公告落款2026年10月10日，网站发布于10月11日。条例定于2027年1月1日施行。与发布会上解读的配套措施分开核实。"
+        }
+      ],
+      "channels": [
+        "policy",
+        "brief"
       ]
     }
   ]

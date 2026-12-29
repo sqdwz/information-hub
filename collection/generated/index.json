@@ -1,10 +1,11 @@
 {
-  "batches": 1,
+  "batches": 2,
   "recent": [
-    "2026-12-29/0000.json"
+    "2026-12-29/0000.json",
+    "2026-12-29/1517.json"
   ],
-  "events": 24,
-  "multi_channel": 15,
+  "events": 26,
+  "multi_channel": 16,
   "totals": {
     "urban": {
       "pending": 0,
@@ -16,16 +17,16 @@
       "pending": 0,
       "stored": 3,
       "skipped": 0,
-      "expired": 14
+      "expired": 15
     },
     "airspace": {
-      "pending": 0,
+      "pending": 1,
       "stored": 5,
       "skipped": 0,
       "expired": 0
     },
     "policy": {
-      "pending": 1,
+      "pending": 2,
       "stored": 14,
       "skipped": 0,
       "expired": 0

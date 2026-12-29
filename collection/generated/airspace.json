@@ -5,5 +5,26 @@
   "stored": 5,
   "skipped": 0,
   "expired": 0,
-  "pending": []
+  "pending": [
+    {
+      "id": "hi-cold-lifted-20261229",
+      "title": "海南省气象局解除寒冷四级预警",
+      "published": "2026-12-29",
+      "kind": "weather",
+      "scope": "hainan",
+      "event": "",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "url": "https://hi.cma.gov.cn/xwzx/gzdt/202612/t20261229_8214191.html",
+          "publisher": "海南省气象台",
+          "evidence": "official",
+          "summary": "海南省气象局于当日08:50解除寒冷四级预警。仅用于更新天气背景，不代表空域限制解除或热带系统无影响。"
+        }
+      ],
+      "channels": [
+        "airspace"
+      ]
+    }
+  ]
 }
