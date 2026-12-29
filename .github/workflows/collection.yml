@@ -5,8 +5,11 @@ on:
     paths:
       - 'collection/batches/**'
       - 'src/collection.js'
+      - 'src/collection-audit.js'
       - 'scripts/compile-collection.mjs'
+      - 'scripts/audit-collection.mjs'
       - 'tests/collection.test.mjs'
+      - 'tests/collection-audit.test.mjs'
       - '.github/workflows/collection.yml'
   workflow_dispatch:
 permissions:
@@ -23,7 +26,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: main
-      - run: node --test tests/collection.test.mjs
+      - run: node --test tests/collection*.test.mjs
       - name: Rebuild from main and publish only generated files
         shell: bash
         run: |
@@ -42,3 +45,15 @@ jobs:
           done
       - name: Report rejected entries after publishing valid queues
         run: node -e "if (require('./collection/generated/index.json').issues.length) process.exit(1)"
+  audit:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, ' 2010'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare four source repositories with the website
+        run: node scripts/audit-collection.mjs
