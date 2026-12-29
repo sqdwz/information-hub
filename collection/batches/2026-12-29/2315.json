@@ -34,7 +34,46 @@
       "summary": "晚间海域预报已更新，琼州海峡及海南岛周边部分海域首时段阵风6级，后续部分海域阵风7级。逐海域和时段以原文为准，天气信息不等同空域管制。"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "id": "hn-haikou-qiongshan-17-20261229-works-award",
+      "channel": "urban",
+      "status": "stored",
+      "sha": "7afe7b5b3d0edbd7c2293c4d39d17ce02958e63a",
+      "path": "data/daily/2026-12-29.json",
+      "note": "最终中标事件入库，历史总数216，部分巡检。"
+    },
+    {
+      "id": "llada-live-report-20261229",
+      "channel": "brief",
+      "status": "stored",
+      "sha": "f7dc8885f25df9c96cba14d8922713425d2d7444",
+      "path": "data/daily/2026-12-29.json",
+      "note": "补充今日技术报告更新，保留午间条目。"
+    },
+    {
+      "id": "hn-marine-20261229-1900",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "cbe64fd7753723e5d1cc75565ed177266f3d19c7",
+      "path": "data/history/2026-12-29.json",
+      "note": "晚间海洋预报入库，天气待核验标记保留。"
+    },
+    {
+      "id": "hainan-new-urbanization-2017",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "18f0e699456fc54ffd1f641fe3f499817930a172",
+      "path": "data/records/hainan-new-urbanization-2017.json",
+      "note": "更新本次原文403的待核验说明，未新增或认定政策效力。"
+    },
+    {
+      "id": "hn-renewal-news-20261228",
+      "channel": "policy",
+      "status": "retry",
+      "note": "再次检索并访问主管部门公开来源，仍未取得《关于进一步支持城市更新行动的若干措施》正式原文，不以媒体解读代替原文入库。"
+    }
+  ],
   "checked": [
     {
       "source": "https://ggzy.haikou.gov.cn/gonggao/97243",
@@ -112,6 +151,38 @@
       "scope": "manual end-to-end",
       "checked_at": "2026-12-29T23:18:50+08:00",
       "note": "用户明确要求现在手动执行统一采集及四栏处理。批次2315为手动实测，不冒充0610定时采集。19市县分别执行公开搜索，尚未完成全部官方公告分页，不能认定全省无新增。"
+    },
+    {
+      "channel": "urban",
+      "checked_at": "2026-12-29T23:22:18+08:00",
+      "repository": "urban-renewal",
+      "sha": "7afe7b5b3d0edbd7c2293c4d39d17ce02958e63a",
+      "status": "published_and_readback_verified",
+      "note": "最终中标事件入库，历史总数216，部分巡检。"
+    },
+    {
+      "channel": "brief",
+      "checked_at": "2026-12-29T23:22:18+08:00",
+      "repository": "industry-brief",
+      "sha": "f7dc8885f25df9c96cba14d8922713425d2d7444",
+      "status": "published_and_readback_verified",
+      "note": "补充今日技术报告更新，保留午间条目。"
+    },
+    {
+      "channel": "airspace",
+      "checked_at": "2026-12-29T23:22:18+08:00",
+      "repository": "hainan-airspace",
+      "sha": "cbe64fd7753723e5d1cc75565ed177266f3d19c7",
+      "status": "published_and_readback_verified",
+      "note": "晚间海洋预报入库，天气待核验标记保留。"
+    },
+    {
+      "channel": "policy",
+      "checked_at": "2026-12-29T23:22:18+08:00",
+      "repository": "policy-library",
+      "sha": "18f0e699456fc54ffd1f641fe3f499817930a172",
+      "status": "published_and_readback_verified",
+      "note": "更新本次原文403的待核验说明，未新增或认定政策效力。"
     }
   ]
 }
