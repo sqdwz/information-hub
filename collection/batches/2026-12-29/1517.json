@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id": "hainan-ftp-urban-renewal-2026",
+      "title": "海南自由贸易港城市更新条例",
+      "published": "2026-10-11",
+      "publisher": "海南省人民代表大会常务委员会",
+      "url": "https://hainanpc.gov.cn/hainanpc/13/detail/6acba5db41b80.html",
+      "kind": "policy",
+      "scope": "hainan",
+      "evidence": "official",
+      "summary": "省人大常委会第116号公告，公告落款2026年10月10日，网站发布于10月11日。条例定于2027年1月1日施行。与发布会上解读的配套措施分开核实。"
+    },
+    {
+      "id": "hi-cold-lifted-20261229",
+      "title": "海南省气象局解除寒冷四级预警",
+      "published": "2026-12-29",
+      "publisher": "海南省气象台",
+      "url": "https://hi.cma.gov.cn/xwzx/gzdt/202612/t20261229_8214191.html",
+      "kind": "weather",
+      "scope": "hainan",
+      "evidence": "official",
+      "summary": "海南省气象局于当日08:50解除寒冷四级预警。仅用于更新天气背景，不代表空域限制解除或热带系统无影响。"
+    }
+  ],
+  "results": [
+    {
+      "id": "hn-renewal-news-20261228",
+      "channel": "policy",
+      "status": "retry",
+      "note": "已核实发布会报道。继续查两部门《关于进一步支持城市更新行动的若干措施》官方原文，勿与省人大条例混同。"
+    }
+  ],
+  "checked": [
+    {
+      "url": "https://m.hinews.cn/page?m=1&n=2853040&s=1044",
+      "scope": "原报道已收录于12月29日行业简报，复用线索，不重复发布。"
+    },
+    {
+      "url": "https://ggzy.haikou.gov.cn/gonggao/96895",
+      "scope": "海口田罗村施工公告已在历史库，同一原公告不重复入库。未完成全省或所有更正核查。"
+    },
+    {
+      "url": "https://www.nmc.cn/publish/weather-bulletin/index.htm",
+      "scope": "仅核对当日08时公报，仍需独立补查气象和空域管制来源。"
+    }
+  ],
+  "checked_at": "2026-12-29T15:17:00+08:00",
+  "coverage": "上线试采，仅列已查的部分来源。"
+}
