@@ -1,0 +1,422 @@
+{
+  "items": [
+    {
+      "id": "hn-haikou-xinmin-tianluo-20261209-works",
+      "title": "海口市秀英区新民田罗城中村改造项目田罗村安置房一期修缮工程招标公告",
+      "published": "2026-12-09",
+      "publisher": "海口市公共资源交易中心",
+      "url": "https://ggzy.haikou.gov.cn/gonggao/96895",
+      "kind": "procurement",
+      "scope": "hainan",
+      "evidence": "official"
+    },
+    {
+      "id": "hn-haikou-qiongshan-17-20261225-works-candidates",
+      "title": "海口市琼山区2026年老旧小区改造项目（规划局宿舍等十七个小区）施工中标候选人公示",
+      "published": "2026-12-25",
+      "publisher": "海口市公共资源交易中心",
+      "url": "https://ggzy.haikou.gov.cn/gonggao/97190",
+      "kind": "procurement",
+      "scope": "hainan",
+      "evidence": "official"
+    },
+    {
+      "id": "hn-renewal-news-20261228",
+      "title": "海南解读城市更新十条措施及五张清单",
+      "published": "2026-12-28",
+      "publisher": "南海网",
+      "url": "https://m.hinews.cn/page?m=1&n=2853040&s=1044",
+      "kind": "industry",
+      "scope": "hainan",
+      "evidence": "authoritative",
+      "summary": "12月28日省新闻办发布会解读规划弹性、土地混合利用、登记服务和资源组合供应等措施。"
+    },
+    {
+      "id": "hb-renewal-news-20261228",
+      "title": "湖北解读城市更新十五五规划的资金平衡机制",
+      "published": "2026-12-28",
+      "publisher": "21世纪经济报道",
+      "url": "https://finance.eastmoney.com/a/202612283965859467.html",
+      "kind": "industry",
+      "scope": "other",
+      "evidence": "authoritative",
+      "summary": "12月28日报道省政府新闻办对既有规划的解读，强调城市尺度投入产出平衡及群众参与。规划本身于8月印发。"
+    },
+    {
+      "id": "dt-ocr-20261229",
+      "title": "DT-OCR-1.0开放文档识别模型",
+      "published": "2026-12-29",
+      "publisher": "inclusionAI / AI Weekly",
+      "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+      "kind": "industry",
+      "scope": "other",
+      "evidence": "official",
+      "summary": "官方模型卡确认0.8B模型支持文字、表格及公式识别，配合版面分析可导出结构化数据；12月29日09:57北京时间的报道确认近期发布。"
+    },
+    {
+      "id": "tunchang-20251231-sky-lantern-001",
+      "title": "屯昌县人民政府办公室关于印发《关于屯昌县全域禁止燃放孔明灯和部分区域场所禁止燃放烟花爆竹的通告（2026-2028年）》的通知",
+      "published": "2025-12-31",
+      "publisher": "屯昌县人民政府办公室",
+      "url": "https://tunchang.hainan.gov.cn/xxgkzl/xgbmxxgk/xfgw_81480/zfxxgkml2/202601/t20260103_4004219.html",
+      "kind": "restriction",
+      "scope": "hainan",
+      "evidence": "official",
+      "summary": "原库历史条目，须重新核实有效时段和限制对象。"
+    },
+    {
+      "id": "sanya-20261118-sky-lantern-001",
+      "title": "三亚市人民政府关于森林火险期禁止野外用火的公告",
+      "published": "2026-11-18",
+      "publisher": "三亚市人民政府",
+      "url": "https://www.sanya.gov.cn/sanyasite/szfwjxx/202611/6317b91d3d02452588055faf88e7a41b.shtml",
+      "kind": "restriction",
+      "scope": "hainan",
+      "evidence": "official",
+      "summary": "原库历史条目，须重新核实有效时段和限制对象。"
+    },
+    {
+      "id": "danzhou-20261218-marathon-001",
+      "title": "儋州市人民政府关于2026海南儋州马拉松赛期间“低慢小”航空器实施临时管控的通告",
+      "published": "2026-12-18",
+      "publisher": "儋州市人民政府",
+      "url": "https://weibo.com/2/detail/5377537949827870",
+      "kind": "restriction",
+      "scope": "hainan",
+      "evidence": "lead",
+      "summary": "原库待核验线索，不能视为有效管制。"
+    },
+    {
+      "id": "sanya-20240415-airport-floating-001",
+      "title": "三亚市人民政府关于划定凤凰机场及邻近航道周边禁止施放空飘物范围的通告",
+      "published": "2024-04-15",
+      "publisher": "三亚市人民政府",
+      "url": "https://www.sanya.gov.cn/sanyasite/szfwjxx/202404/dc65e24c46a245d0be6c8338c9c01f27.shtml",
+      "kind": "restriction",
+      "scope": "hainan",
+      "evidence": "official",
+      "summary": "原库历史条目，须重新核实有效时段和限制对象。"
+    },
+    {
+      "id": "haikou-20261217-marathon-001",
+      "title": "关于加强2026海口马拉松赛期间无人机等“低慢小”航空器安全管控的通告",
+      "published": "2026-12-17",
+      "publisher": "2026海口马拉松组委会",
+      "url": "https://haikou.bendibao.com/news/20261218/86568.shtm",
+      "kind": "restriction",
+      "scope": "hainan",
+      "evidence": "lead",
+      "summary": "原库待核验线索，不能视为有效管制。"
+    },
+    {
+      "id": "national-urban-renewal-2025",
+      "title": "中共中央办公厅 国务院办公厅关于持续推进城市更新行动的意见",
+      "published": "2025-05-15",
+      "publisher": "中共中央办公厅、国务院办公厅",
+      "url": "https://www.mee.gov.cn/zcwj/zyygwj/202505/t20250516_1119546.shtml",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-renewal-orderly-2023",
+      "title": "住房城乡建设部关于扎实有序推进城市更新工作的通知",
+      "published": "2023-07-05",
+      "publisher": "住房城乡建设部",
+      "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=97278",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-old-community-2020",
+      "title": "国务院办公厅关于全面推进城镇老旧小区改造工作的指导意见",
+      "published": "2020-07-20",
+      "publisher": "国务院办公厅",
+      "url": "https://app.www.gov.cn/govdata/gov/202007/20/460935/article.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-expropriation-590",
+      "title": "国有土地上房屋征收与补偿条例",
+      "published": "2011-01-21",
+      "publisher": "国务院",
+      "url": "https://www.mee.gov.cn/zcwj/gwywj/202001/t20200109_758422.shtml",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "hainan-new-urbanization-2017",
+      "title": "海南省人民政府关于深入推进新型城镇化建设的实施意见",
+      "published": "2017-03-30",
+      "publisher": "海南省人民政府",
+      "url": "https://en.hainan.gov.cn/hainan/62531/201703/579c7c6e775040ff839d86c7be57b443.shtml",
+      "kind": "policy",
+      "scope": "hainan",
+      "evidence": "official"
+    },
+    {
+      "id": "hainan-urban-renewal-demo-2024",
+      "title": "海南省财政厅 海南省住房和城乡建设厅转发关于开展城市更新示范工作的通知",
+      "published": "2024-05-13",
+      "publisher": "海南省财政厅、海南省住房和城乡建设厅",
+      "url": "https://mof.hainan.gov.cn/sczt/0503/202406/47509032598d4012a3c37f350d7f6034.shtml",
+      "kind": "policy",
+      "scope": "hainan",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-renewal-15th-2026",
+      "title": "国务院关于印发《城市更新“十五五”规划》的通知",
+      "published": "2026-05-28",
+      "publisher": "国务院",
+      "url": "https://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/2026/issue_12786/202606/content_7071614.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-physical-exam-2023",
+      "title": "住房城乡建设部关于全面开展城市体检工作的指导意见",
+      "published": "2023-12-07",
+      "publisher": "住房城乡建设部",
+      "url": "https://app.www.gov.cn/govdata/gov/202312/07/510026/article.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-renewal-land-guide-2023",
+      "title": "自然资源部办公厅关于印发《支持城市更新的规划与土地政策指引（2023版）》的通知",
+      "published": "2023-11-23",
+      "publisher": "自然资源部办公厅",
+      "url": "https://app.www.gov.cn/govdata/gov/202311/23/509596/article.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-village-planning-guide-2024",
+      "title": "自然资源部办公厅关于印发《城中村改造国土空间规划政策指引》的通知",
+      "published": "2024-07-29",
+      "publisher": "自然资源部办公厅",
+      "url": "https://ghzyj.sh.gov.cn/hyxw/20240730/0d3e6fbe4eb146b6b37c33e695bd38e4.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-new-urbanization-action-2024",
+      "title": "国务院关于印发《深入实施以人为本的新型城镇化战略五年行动计划》的通知",
+      "published": "2024-07-31",
+      "publisher": "国务院",
+      "url": "https://app.www.gov.cn/govdata/gov/202407/31/517833/article.html",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-renewal-fiscal-2026",
+      "title": "关于开展2026年度中央财政支持实施城市更新行动的通知",
+      "published": "2026-04-16",
+      "publisher": "财政部办公厅、住房城乡建设部办公厅",
+      "url": "https://jjs.mof.gov.cn/tongzhigonggao/202604/t20260416_3987746.htm",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    },
+    {
+      "id": "hainan-urban-renewal-support-2025",
+      "title": "海南省人民政府办公厅印发《关于支持实施城市更新行动若干政策措施》的通知",
+      "published": "2025-05-28",
+      "publisher": "海南省人民政府办公厅",
+      "url": "https://zjt.hainan.gov.cn/szjt/lswhmcbh/202505/0dccc132766448f289d9f21001d07c4d.shtml",
+      "kind": "policy",
+      "scope": "hainan",
+      "evidence": "official"
+    },
+    {
+      "id": "national-urban-renewal-support-2025",
+      "title": "自然资源部 住房城乡建设部关于进一步支持城市更新行动若干措施的通知",
+      "published": "2026-01-31",
+      "publisher": "自然资源部、住房城乡建设部",
+      "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104574",
+      "kind": "policy",
+      "scope": "national",
+      "evidence": "official"
+    }
+  ],
+  "results": [
+    {
+      "id": "hn-haikou-xinmin-tianluo-20261209-works",
+      "channel": "urban",
+      "status": "stored",
+      "sha": "4d7dbe316bf87954d6e1cce3b35d50ec53a4b998",
+      "path": "data/history/daily-backfill-2026-12-29.json"
+    },
+    {
+      "id": "hn-haikou-qiongshan-17-20261225-works-candidates",
+      "channel": "urban",
+      "status": "stored",
+      "sha": "4d7dbe316bf87954d6e1cce3b35d50ec53a4b998",
+      "path": "data/history/daily-backfill-2026-12-29.json"
+    },
+    {
+      "id": "hn-renewal-news-20261228",
+      "channel": "brief",
+      "status": "stored",
+      "sha": "c7ddfe8a9ec64dc76cccba2a7006de2382d9dcb7",
+      "path": "data/daily/2026-12-29.json"
+    },
+    {
+      "id": "hb-renewal-news-20261228",
+      "channel": "brief",
+      "status": "stored",
+      "sha": "c7ddfe8a9ec64dc76cccba2a7006de2382d9dcb7",
+      "path": "data/daily/2026-12-29.json"
+    },
+    {
+      "id": "dt-ocr-20261229",
+      "channel": "brief",
+      "status": "stored",
+      "sha": "c7ddfe8a9ec64dc76cccba2a7006de2382d9dcb7",
+      "path": "data/daily/2026-12-29.json"
+    },
+    {
+      "id": "tunchang-20251231-sky-lantern-001",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "0f2fbe6c635a439b65cb2705fa73d1dc4b2232bb",
+      "path": "data/history/2026-12-28.json"
+    },
+    {
+      "id": "sanya-20261118-sky-lantern-001",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "0f2fbe6c635a439b65cb2705fa73d1dc4b2232bb",
+      "path": "data/history/2026-12-28.json"
+    },
+    {
+      "id": "danzhou-20261218-marathon-001",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "0f2fbe6c635a439b65cb2705fa73d1dc4b2232bb",
+      "path": "data/history/2026-12-28.json"
+    },
+    {
+      "id": "sanya-20240415-airport-floating-001",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "0f2fbe6c635a439b65cb2705fa73d1dc4b2232bb",
+      "path": "data/history/2026-12-28.json"
+    },
+    {
+      "id": "haikou-20261217-marathon-001",
+      "channel": "airspace",
+      "status": "stored",
+      "sha": "0f2fbe6c635a439b65cb2705fa73d1dc4b2232bb",
+      "path": "data/history/2026-12-28.json"
+    },
+    {
+      "id": "national-urban-renewal-2025",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-2025.json"
+    },
+    {
+      "id": "national-urban-renewal-orderly-2023",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-orderly-2023.json"
+    },
+    {
+      "id": "national-old-community-2020",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-old-community-2020.json"
+    },
+    {
+      "id": "national-expropriation-590",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-expropriation-590.json"
+    },
+    {
+      "id": "hainan-new-urbanization-2017",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/hainan-new-urbanization-2017.json"
+    },
+    {
+      "id": "hainan-urban-renewal-demo-2024",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/hainan-urban-renewal-demo-2024.json"
+    },
+    {
+      "id": "national-urban-renewal-15th-2026",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-15th-2026.json"
+    },
+    {
+      "id": "national-urban-physical-exam-2023",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-physical-exam-2023.json"
+    },
+    {
+      "id": "national-urban-renewal-land-guide-2023",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-land-guide-2023.json"
+    },
+    {
+      "id": "national-urban-village-planning-guide-2024",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-village-planning-guide-2024.json"
+    },
+    {
+      "id": "national-new-urbanization-action-2024",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-new-urbanization-action-2024.json"
+    },
+    {
+      "id": "national-urban-renewal-fiscal-2026",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-fiscal-2026.json"
+    },
+    {
+      "id": "hainan-urban-renewal-support-2025",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/hainan-urban-renewal-support-2025.json"
+    },
+    {
+      "id": "national-urban-renewal-support-2025",
+      "channel": "policy",
+      "status": "stored",
+      "sha": "ca1c6a7ffe46c5e729848a24282a04684b575c68",
+      "path": "data/records/national-urban-renewal-support-2025.json"
+    }
+  ]
+}

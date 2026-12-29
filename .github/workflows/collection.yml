@@ -1,0 +1,44 @@
+name: Classify shared public information
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'collection/batches/**'
+      - 'src/collection.js'
+      - 'scripts/compile-collection.mjs'
+      - 'tests/collection.test.mjs'
+      - '.github/workflows/collection.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: collection-main
+  cancel-in-progress: false
+jobs:
+  classify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - run: node --test tests/collection.test.mjs
+      - name: Rebuild from main and publish only generated files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            node scripts/compile-collection.mjs
+            git add -- collection/generated
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'data: classify public collection batches'
+            if git push origin HEAD:main; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+          done
+      - name: Report rejected entries after publishing valid queues
+        run: node -e "if (require('./collection/generated/index.json').issues.length) process.exit(1)"
