@@ -64,13 +64,29 @@ function jsonResponse(body, { storage, syncedAt, dataset } = {}) {
   return new Response(body, { headers });
 }
 
-async function fetchJsonFromGitHub(url) {
-  const response = await fetch(url, {
-    headers: { "Cache-Control": "no-cache" },
-    cf: { cacheTtl: 0, cacheEverything: false }
-  });
-  if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+async function fetchGitHubResponse(url) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { "Cache-Control": "no-cache", "User-Agent": "sqdwz-information-hub" },
+        cf: { cacheTtl: 0, cacheEverything: false },
+        signal: AbortSignal.timeout(12000)
+      });
+    } catch (error) {
+      if (attempt) throw error;
+    }
+    if (response?.ok) return response;
+    if (response) {
+      await response.body?.cancel();
+      if (attempt || response.status < 500) throw new Error(`GitHub returned HTTP ${response.status}`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }
+}
 
+async function fetchJsonFromGitHub(url) {
+  const response = await fetchGitHubResponse(url);
   const declaredLength = Number(response.headers.get("Content-Length") || 0);
   if (declaredLength > MAX_JSON_BYTES) throw new Error(`GitHub JSON exceeds ${MAX_JSON_BYTES} bytes`);
 
@@ -143,14 +159,6 @@ async function syncIndustryBriefEntry(env, entry) {
   return { body, syncedAt: current.metadata?.syncedAt || syncedAt, updated: false };
 }
 
-async function syncIndustryBriefData(env) {
-  const [latest, index] = await Promise.all([
-    syncIndustryBriefEntry(env, BRIEF_ENTRIES.latest),
-    syncIndustryBriefEntry(env, BRIEF_ENTRIES.index)
-  ]);
-  return { latest, index };
-}
-
 async function syncPolicyEntry(env, entry) {
   const body = await fetchJsonFromGitHub(entry.url);
   const current = await env.INDUSTRY_BRIEF_DATA.getWithMetadata(entry.key);
@@ -164,14 +172,6 @@ async function syncPolicyEntry(env, entry) {
   }
 
   return { body, syncedAt: current.metadata?.syncedAt || syncedAt, updated: false };
-}
-
-async function syncPolicyData(env) {
-  const [index, categories] = await Promise.all([
-    syncPolicyEntry(env, POLICY_ENTRIES.index),
-    syncPolicyEntry(env, POLICY_ENTRIES.categories)
-  ]);
-  return { index, categories };
 }
 
 function isValidPolicyRecordPath(path) {
@@ -823,32 +823,37 @@ export default {
   },
 
   async scheduled(controller, env) {
-    const jobs = {
-      airspace: syncAirspaceData(env),
-      industryBrief: syncIndustryBriefData(env),
-      urbanRenewal: syncUrbanRenewalData(env),
-      urbanRenewalIndex: syncUrbanRenewalIndexData(env),
-      urbanHistoryIndex: syncUrbanHistoryData(env, URBAN_HISTORY_INDEX),
-      policyLibrary: syncPolicyData(env),
-      showcase: (async () => {
+    const jobs = Object.entries({
+      airspace: () => syncAirspaceData(env),
+      industryBrief: () => syncIndustryBriefEntry(env, BRIEF_ENTRIES.latest),
+      industryBriefIndex: () => syncIndustryBriefEntry(env, BRIEF_ENTRIES.index),
+      urbanRenewal: () => syncUrbanRenewalData(env),
+      urbanRenewalIndex: () => syncUrbanRenewalIndexData(env),
+      urbanHistoryIndex: () => syncUrbanHistoryData(env, URBAN_HISTORY_INDEX),
+      policyIndex: () => syncPolicyEntry(env, POLICY_ENTRIES.index),
+      policyCategories: () => syncPolicyEntry(env, POLICY_ENTRIES.categories),
+      showcase: async () => {
         const body = normalizeShowcaseIndex(await fetchJsonFromGitHub(GITHUB_SHOWCASE_INDEX_URL));
         const syncedAt = new Date().toISOString();
         const current = await env.INDUSTRY_BRIEF_DATA.get(SHOWCASE_KEY);
         if (current !== body) await env.INDUSTRY_BRIEF_DATA.put(SHOWCASE_KEY, body, { metadata: { source: "sqdwz/demos-share", syncedAt } });
         return { updated: current !== body };
-      })()
-    };
-    const names = Object.keys(jobs);
-    const results = await Promise.allSettled(Object.values(jobs));
-    const failures = [];
-    const updated = [];
-    results.forEach((result, i) => {
-      if (result.status === "rejected") {
-        failures.push({ dataset: names[i], error: String(result.reason) });
-      } else if (result.value.updated ?? Object.values(result.value).some(entry => entry.updated)) {
-        updated.push(names[i]);
       }
     });
+    const failures = [];
+    const updated = [];
+    // Limit the burst to GitHub and keep independent feeds running after a failure.
+    async function runQueue() {
+      while (jobs.length) {
+        const [dataset, sync] = jobs.shift();
+        try {
+          if ((await sync()).updated) updated.push(dataset);
+        } catch (error) {
+          failures.push({ dataset, error: String(error) });
+        }
+      }
+    }
+    await Promise.all([runQueue(), runQueue()]);
     if (failures.length) {
       controller.noRetry();
       console.error("Scheduled data sync failed", { cron: controller.cron, updated, failures });

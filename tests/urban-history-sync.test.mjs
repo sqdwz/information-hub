@@ -92,3 +92,34 @@ test("invalid upstream JSON on a cold cache gives a JSON error, never the SPA", 
   assert.ok((await response.json()).error);
   assert.equal(f.cache.size, 0);
 });
+
+test("cron limits parallel requests, retries transient GitHub errors once and isolates a missing file", async t => {
+  const f = fixture(t, report(213));
+  let active = 0, peak = 0, historyAttempts = 0, missingAttempts = 0, networkAttempts = 0;
+  globalThis.fetch.mock.mockImplementation(async url => {
+    peak = Math.max(peak, ++active);
+    await new Promise(resolve => setTimeout(resolve, 2));
+    active--;
+    if (url.endsWith(index)) {
+      if (++historyAttempts === 1) return new Response("Unavailable", { status: 503 });
+      return new Response(report(213));
+    }
+    if (url.endsWith("/categories.json")) {
+      missingAttempts++;
+      return new Response("Missing", { status: 404 });
+    }
+    if (url.includes("hainan-airspace") && ++networkAttempts === 1) throw new TypeError("Network connection lost");
+    return new Response("{}");
+  });
+  await f.tick();
+  assert.equal(peak, 2);
+  assert.equal(historyAttempts, 2);
+  assert.equal(networkAttempts, 2);
+  assert.equal(missingAttempts, 1);
+  assert.equal(f.cache.get(key(index)).value, report(213));
+  assert.ok(f.cache.has("airspace:latest"));
+  assert.ok(f.cache.has("showcase:index"));
+  assert.deepEqual(console.error.mock.calls.at(-1).arguments[1].failures, [
+    { dataset: "policyCategories", error: "Error: GitHub returned HTTP 404" }
+  ]);
+});
