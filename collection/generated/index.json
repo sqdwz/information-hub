@@ -1,0 +1,35 @@
+{
+  "batches": 1,
+  "recent": [
+    "2026-12-29/0000.json"
+  ],
+  "events": 24,
+  "multi_channel": 15,
+  "totals": {
+    "urban": {
+      "pending": 0,
+      "stored": 2,
+      "skipped": 0,
+      "expired": 0
+    },
+    "brief": {
+      "pending": 0,
+      "stored": 3,
+      "skipped": 0,
+      "expired": 14
+    },
+    "airspace": {
+      "pending": 0,
+      "stored": 5,
+      "skipped": 0,
+      "expired": 0
+    },
+    "policy": {
+      "pending": 1,
+      "stored": 14,
+      "skipped": 0,
+      "expired": 0
+    }
+  },
+  "issues": []
+}

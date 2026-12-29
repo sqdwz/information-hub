@@ -1,0 +1,31 @@
+{
+  "channel": "policy",
+  "repository": "sqdwz/policy-library",
+  "as_of": "2026-12-29",
+  "stored": 14,
+  "skipped": 0,
+  "expired": 0,
+  "pending": [
+    {
+      "id": "hn-renewal-news-20261228",
+      "title": "海南解读城市更新十条措施及五张清单",
+      "published": "2026-12-28",
+      "kind": "industry",
+      "scope": "hainan",
+      "event": "",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "url": "https://m.hinews.cn/page?m=1&n=2853040&s=1044",
+          "publisher": "南海网",
+          "evidence": "authoritative",
+          "summary": "12月28日省新闻办发布会解读规划弹性、土地混合利用、登记服务和资源组合供应等措施。"
+        }
+      ],
+      "channels": [
+        "policy",
+        "brief"
+      ]
+    }
+  ]
+}
