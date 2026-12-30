@@ -85,6 +85,40 @@ test("unchanged history files are rechecked once and keep their original sync da
   assert.equal(f.calls.length, 1);
 });
 
+test("same-day history corrections refresh after fifteen minutes", async t => {
+  const f = fixture(t, '{"records":[1,2,3]}');
+  f.seed(shard, '{"records":[1,2]}', new Date(Date.now() - 16 * 60 * 1000).toISOString());
+  assert.deepEqual(await (await f.read(shard)).json(), { records: [1,2,3] });
+  assert.equal(f.calls.length, 1);
+});
+
+test("brief archive refreshes corrections, caches unchanged checks and retains good data on failure", async t => {
+  const path = 'data/daily/2026-12-29.json';
+  const cacheKey = 'industry-brief:archive:' + path;
+  let stored = { value: '{"items":[1]}', metadata: { syncedAt: oldDate } };
+  let calls = 0;
+  const env = { INDUSTRY_BRIEF_DATA: {
+    async getWithMetadata() { return stored; },
+    async put(k, value, { metadata }) { assert.equal(k, cacheKey); stored = { value, metadata }; }
+  } };
+  t.mock.method(console, 'error', () => {});
+  t.mock.method(globalThis, 'fetch', async () => { calls++; return new Response('{"items":[1,2]}'); });
+  const read = () => worker.fetch(new Request('https://example.org/data/brief/archive?path=' + path), env);
+  assert.deepEqual(await (await read()).json(), { items: [1,2] });
+  const syncedAt = stored.metadata.syncedAt;
+  await read(); assert.equal(calls, 1);
+  stored.metadata.checkedAt = oldDate;
+  await read(); assert.equal(calls, 2); assert.equal(stored.metadata.syncedAt, syncedAt);
+  await read(); assert.equal(calls, 2);
+  stored.metadata.checkedAt = oldDate;
+  globalThis.fetch.mock.mockImplementation(async () => new Response('Missing', { status: 404 }));
+  const stale = await read();
+  assert.equal(stale.headers.get('X-Data-Storage'), 'cloudflare-kv-stale');
+  assert.deepEqual(await stale.json(), { items: [1,2] });
+  stored = { value: null, metadata: null };
+  assert.equal((await read()).status, 502);
+});
+
 test("invalid upstream JSON on a cold cache gives a JSON error, never the SPA", async t => {
   const f = fixture(t, "<html>unavailable</html>");
   const response = await f.read(index);

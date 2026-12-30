@@ -14,7 +14,7 @@ const URBAN_RENEWAL_DATA_KEY = "urban-renewal:latest";
 const URBAN_RENEWAL_INDEX_KEY = "urban-renewal:index";
 const URBAN_HISTORY_INDEX = "data/history/index.json";
 const URBAN_HISTORY_INDEX_MAX_AGE_MS = 15 * 60 * 1000;
-const URBAN_HISTORY_FILE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const URBAN_HISTORY_FILE_MAX_AGE_MS = 15 * 60 * 1000;
 const BRIEF_ENTRIES = {
   latest: {
     key: "industry-brief:latest",
@@ -149,14 +149,15 @@ async function syncIndustryBriefEntry(env, entry) {
   const current = await env.INDUSTRY_BRIEF_DATA.getWithMetadata(entry.key);
   const syncedAt = new Date().toISOString();
 
-  if (current.value !== body) {
+  const updated = current.value !== body;
+  const checkedAt = syncedAt;
+  const contentSyncedAt = updated ? syncedAt : current.metadata?.syncedAt || syncedAt;
+  if (updated || (entry.key.startsWith("industry-brief:archive:") && !isFreshBriefArchive(current))) {
     await env.INDUSTRY_BRIEF_DATA.put(entry.key, body, {
-      metadata: { source: "sqdwz/industry-brief", syncedAt }
+      metadata: { source: "sqdwz/industry-brief", syncedAt: contentSyncedAt, checkedAt }
     });
-    return { body, syncedAt, updated: true };
   }
-
-  return { body, syncedAt: current.metadata?.syncedAt || syncedAt, updated: false };
+  return { body, syncedAt: contentSyncedAt, updated };
 }
 
 async function syncPolicyEntry(env, entry) {
@@ -683,9 +684,15 @@ async function serveUrbanHistoryData(env, path) {
   }
 }
 
+function isFreshBriefArchive(stored) {
+  const age = Date.now() - Date.parse(stored.metadata?.checkedAt || stored.metadata?.syncedAt || "");
+  return Boolean(stored.value) && age >= 0 && age < 15 * 60 * 1000;
+}
+
 async function serveIndustryBriefData(request, env, entry, label) {
   const stored = await env.INDUSTRY_BRIEF_DATA.getWithMetadata(entry.key);
-  if (stored.value) {
+  const archive = entry.key.startsWith("industry-brief:archive:");
+  if (stored.value && (!archive || isFreshBriefArchive(stored))) {
     return jsonResponse(stored.value, {
       storage: "cloudflare-kv",
       syncedAt: stored.metadata?.syncedAt,
@@ -702,6 +709,12 @@ async function serveIndustryBriefData(request, env, entry, label) {
     });
   } catch (error) {
     console.error("Industry brief KV is empty and GitHub sync failed", { label, error: String(error) });
+    if (archive) {
+      if (stored.value) return jsonResponse(stored.value, {
+        storage: "cloudflare-kv-stale", syncedAt: stored.metadata?.syncedAt, dataset: `industry-brief:${label}`
+      });
+      return Response.json({ error: "Brief archive unavailable" }, { status: 502, headers: { "Cache-Control": "no-store" } });
+    }
     return env.ASSETS.fetch(request);
   }
 }
